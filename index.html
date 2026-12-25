@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
-<head> 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>✨ 唔知咩網站？ ✨</title>
-    <!-- Tailwind CSS -->
+    <title>🎀 26號赤柱小任務 · Hello Kitty Edition 🎀</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Confetti for celebration -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-    <!-- Google Fonts: Inter & Noto Sans TC -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 50%, #fdf2f8 100%);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 182, 213, 0.45) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(255, 228, 236, 0.7) 0%, transparent 45%),
+                linear-gradient(135deg, #fff5f8 0%, #ffffff 52%, #ffeef4 100%);
             min-height: 100vh;
             margin: 0;
             padding: 16px;
@@ -24,10 +24,18 @@
             -webkit-tap-highlight-color: transparent;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(255, 182, 213, 0.55);
+        }
+        .kitty-bow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffe4ef;
+            color: #db2777;
+            border: 1.5px solid #f9a8d4;
         }
         .shake {
             animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
@@ -39,17 +47,11 @@
             40%, 60% { transform: translate3d(6px, 0, 0); }
         }
         .pop-in {
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
         @keyframes popIn {
-            0% { transform: scale(0.85); opacity: 0; }
+            0% { transform: scale(0.88); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
-        }
-        /* Custom Scratch Canvas */
-        .scratch-container {
-            position: relative;
-            user-select: none;
-            touch-action: none;
         }
         .scratch-canvas {
             position: absolute;
@@ -57,6 +59,7 @@
             left: 0;
             cursor: pointer;
             border-radius: 0.75rem;
+            z-index: 20;
         }
     </style>
 </head>
@@ -66,151 +69,188 @@
 
         <!-- ================= PAGE 1: LOGIN ================= -->
         <div class="text-center mb-4 pop-in">
-            <span class="inline-block px-4 py-1.5 bg-rose-500 text-white font-black text-sm sm:text-base rounded-full shadow-lg transform -rotate-2 hover:rotate-2 transition-transform cursor-default animate-bounce">
-                🔥 唔會講埋曬d廢話 🔥
+            <span class="kitty-bow inline-block px-4 py-1.5 font-black text-sm rounded-full shadow-sm">
+                🎀 HELLO KITTY STANLEY EDITION 🎀
             </span>
         </div>
 
-        <div id="page-login" class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl shadow-rose-100/50 text-center pop-in">
-            <div class="inline-flex items-center justify-center w-20 h-20 bg-rose-100 text-rose-500 rounded-2xl mb-4 shadow-inner text-3xl">
-                🐶
+        <div id="page-login" class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl shadow-pink-200/50 text-center pop-in">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-pink-100 text-pink-500 rounded-full mb-4 shadow-inner text-3xl border-2 border-pink-200">
+                🐱
             </div>
             <h1 class="text-2xl font-bold text-gray-800 mb-2">輸入通關指令</h1>
-            <p class="text-gray-500 text-sm mb-6">你係邊個黎架呢？ 請輸入你的名字</p>
+            <p class="text-gray-500 text-sm mb-6">你叫咩名啊？</p>
 
             <div class="space-y-4">
-                <input type="text" id="login-input" 
-                    class="w-full px-5 py-4 rounded-2xl bg-white/90 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 text-center text-lg font-medium text-gray-800 placeholder-gray-400 shadow-sm transition-all">
-                
-                <button onclick="handleLogin()" 
-                    class="w-full py-4 bg-gradient-to-r from-rose-400 to-pink-500 text-white font-semibold rounded-2xl shadow-lg shadow-rose-200 hover:opacity-95 active:scale-[0.98] transition-all">
-                    登入系統 ✨
+                <input type="text" id="login-input" placeholder="輸入名字..."
+                    class="w-full px-5 py-4 rounded-2xl bg-white border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-center text-lg font-medium text-gray-800 placeholder-gray-400 shadow-sm transition-all">
+
+                <button type="button" id="btn-login" onclick="handleLogin()"
+                    class="w-full py-4 bg-gradient-to-r from-pink-400 to-rose-500 text-white font-semibold rounded-2xl shadow-lg shadow-pink-200 hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer">
+                    登入系統 🎀
                 </button>
             </div>
 
-            <div id="login-error" class="mt-4 text-rose-500 text-sm font-medium min-h-[32px] transition-all flex items-center justify-center"></div>
+            <div id="login-error" class="mt-4 text-rose-500 text-sm font-medium min-h-[36px] flex items-center justify-center"></div>
         </div>
 
-        <!-- ================= PAGE 1.5: SUCCESS ANIMATION ================= -->
-        <div id="page-success" class="hidden glass-card rounded-3xl p-8 sm:p-10 shadow-2xl shadow-rose-100/50 text-center pop-in">
-            <div class="w-24 h-24 bg-gradient-to-tr from-emerald-400 to-teal-400 text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-teal-100 text-4xl animate-bounce">
-                🎉
+        <!-- ================= PAGE 1.5: SUCCESS ================= -->
+        <div id="page-success" class="hidden glass-card rounded-3xl p-8 sm:p-10 shadow-2xl shadow-pink-200/50 text-center pop-in">
+            <div class="w-24 h-24 bg-gradient-to-tr from-pink-400 to-rose-300 text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg text-4xl animate-bounce border-4 border-pink-100">
+                🎀
             </div>
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">恭喜吉娃娃成功登入！</h2>
-            <p class="text-gray-500 text-sm mb-6">準備好迎接下一頁未？✨</p>
-            <button onclick="goToChoicePage()" 
-                class="w-full py-4 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-semibold rounded-2xl shadow-lg shadow-teal-200 hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer">
-                點擊進入確認介面 💌
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">傻妹登入成功hehe！</h2>
+            <button type="button" onclick="goToChoicePage()"
+                class="w-full py-4 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-semibold rounded-2xl shadow-lg hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer">
+                繼續gum啦，未完㗎，比少少耐性先
             </button>
         </div>
 
         <!-- ================= PAGE 2: YES / NO CHOICE ================= -->
-        <div id="page-choice" class="hidden glass-card rounded-3xl p-8 shadow-2xl shadow-rose-100/50 text-center pop-in relative overflow-hidden" style="min-height: 460px;">
-            <div class="inline-flex items-center justify-center w-16 h-16 bg-pink-100 text-pink-500 rounded-2xl mb-4 shadow-inner text-2xl">
-                🌸
+        <div id="page-choice" class="hidden glass-card rounded-3xl p-8 shadow-2xl shadow-pink-200/50 text-center pop-in relative overflow-hidden" style="min-height: 460px;">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-pink-100 text-pink-500 rounded-full mb-4 shadow-inner text-2xl border-2 border-pink-200">
+                🎀
             </div>
-            <h2 class="text-2xl font-bold text-gray-800 mb-2">星期四去唔去街？✨</h2>
-            <p class="text-gray-500 text-sm mb-4">唔話比你知去邊，你答左先</p>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">26號要一齊去赤柱嗎？</h2>
 
-            <div id="dialogue-box" class="mb-4 inline-block bg-rose-500 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-md opacity-0 transition-all duration-300 z-20">
-                pls say yessssss
+            <div id="dialogue-box" class="mb-4 inline-block bg-pink-500 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shadow-md opacity-0 transition-all duration-300 z-20">
+                唔好撳 No 啦～
             </div>
 
-            <!-- Buttons area -->
-            <div id="buttons-area" class="relative w-full rounded-2xl bg-white/40 border border-white/60 p-4 flex items-center justify-center gap-6 mt-2" style="height: 100px;">
-                <button onclick="handleYes()" 
-                    id="btn-yes"
-                    class="px-7 py-3.5 bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-bold rounded-2xl shadow-lg shadow-teal-200 hover:scale-105 active:scale-95 transition-all text-base z-10">
-                    去 (Yes) 😊
+            <div id="buttons-area" class="relative w-full rounded-2xl bg-pink-50/70 border border-pink-200/80 p-4 flex items-center justify-center gap-6 mt-2" style="height: 100px;">
+                <button type="button" onclick="handleYes()" id="btn-yes"
+                    class="px-7 py-3.5 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold rounded-2xl shadow-lg hover:scale-105 active:scale-95 transition-all text-base z-10 cursor-pointer">
+                    去 (Yes) 🎀
                 </button>
 
-                <button id="btn-no"
+                <button type="button" id="btn-no"
                     onmouseover="dodgeNoButton()"
                     onclick="dodgeNoButton()"
                     ontouchstart="dodgeNoButton()"
-                    class="px-7 py-3.5 bg-gray-200 text-gray-700 font-bold rounded-2xl shadow-md hover:bg-gray-300 transition-all text-base z-30 cursor-pointer">
-                    唔去 (No) 🥲
+                    class="px-7 py-3.5 bg-white text-pink-700 border border-pink-200 font-bold rounded-2xl shadow-md hover:bg-pink-50 transition-all text-base z-30 cursor-pointer">
+                    唔去 (No) 😾
                 </button>
             </div>
         </div>
 
-        <!-- ================= PAGE 3: ITINERARY BLIND BOX & SCRATCH ================= -->
-        <div id="page-itinerary" class="hidden glass-card rounded-3xl p-5 sm:p-6 shadow-2xl shadow-rose-100/50 pop-in">
+        <!-- ================= PAGE 3: STANLEY ITINERARY ================= -->
+        <div id="page-itinerary" class="hidden glass-card rounded-3xl p-5 sm:p-6 shadow-2xl shadow-pink-200/50 pop-in">
             <div class="text-center mb-5">
-                <span class="bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Thursday Itinerary</span>
-                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mt-2">🌟 其實係返大陸玩</h2>
-                <p class="text-gray-500 text-xs mt-1">扭開盲盒，成個卡片即刻變成刮刮樂等你解鎖！</p>
+                <span class="kitty-bow text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">26 Dec · Stanley</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mt-2">🎀 行程～</h2>
+                <p class="text-gray-500 text-xs mt-1">扭開盲盒再刮開卡片，解鎖每個站點。</p>
             </div>
 
             <div class="space-y-4">
-                
-                <!-- Stop 1 -->
-                <div class="bg-white/95 rounded-2xl p-4 shadow-sm border border-gray-100 transition-all">
+
+                <!-- Stop 1: 路線對比（金鐘往赤柱方向） -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold text-rose-500 bg-rose-50 px-2.5 py-1 rounded-lg">Stop 1 · 12:00-1:00 PM</span>
-                        <button onclick="openBox(1)" id="btn-box-1" class="text-xs bg-rose-500 text-white font-medium px-3 py-1.5 rounded-xl shadow hover:bg-rose-600 transition-all">
-                            🎁 扭開盲盒
+                        <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-lg">Stop 1 · 路線對比</span>
+                        <button type="button" onclick="openBox(1)" id="btn-box-1" class="text-xs bg-pink-500 text-white font-medium px-3 py-1.5 rounded-xl shadow hover:bg-pink-600 transition-all cursor-pointer">
+                            🎁 扭開
                         </button>
                     </div>
-                    <div id="content-box-1" class="hidden relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200">
-                        <div id="scratch-container-1" class="relative p-4 bg-white">
-                            <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">深圳万象城 </h3>
-                            <p class="text-gray-600 text-xs mb-3">食個Lunch+行下 🍴</p>
-                            <a href="https://m.dianping.com/shopshare/G2luFjJqyJuwWpub?msource=Appshare2021&utm_source=shop_share&shoptype=20&shopcategoryid=119&isoversea=0&shareid=YZei2oWFYK_1793455619" target="_blank"
-                                class="block text-center w-full py-2.5 bg-gradient-to-r from-rose-400 to-pink-500 text-white text-xs font-semibold rounded-xl shadow hover:opacity-95 transition-all">
-                                🔗 查看大眾點評詳情
-                            </a>
+                    <div id="content-box-1" class="hidden relative rounded-2xl overflow-hidden bg-pink-50/40 border border-pink-200">
+                        <div id="scratch-container-1" class="relative p-3 bg-white">
+                            <h3 class="font-bold text-gray-800 text-sm mb-2">路線對比（金鐘往赤柱方向）</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-[11px] text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-pink-200 text-pink-700 bg-pink-50/70">
+                                            <th class="p-1.5 font-bold">項目</th>
+                                            <th class="p-1.5 font-bold">260 號（特快）</th>
+                                            <th class="p-1.5 font-bold">6X 號（快線）</th>
+                                            <th class="p-1.5 font-bold">6 號（普通線）</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-pink-100 text-gray-700">
+                                        <tr>
+                                            <td class="p-1.5 font-semibold">走線</td>
+                                            <td class="p-1.5">告士打道 → 香港仔隧道 → 深水灣、淺水灣 → 直達赤柱村</td>
+                                            <td class="p-1.5">皇后大道東 → 香港仔隧道 → 深水灣、淺水灣 → 春坎角、馬坑（赤柱廣場）</td>
+                                            <td class="p-1.5">皇后大道東 → 司徒拔道、黃泥涌峽 → 淺水灣 → 春坎角、馬坑（赤柱廣場）</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-1.5 font-semibold">車程</td>
+                                            <td class="p-1.5 font-semibold">約 35–45 分鐘（最快）</td>
+                                            <td class="p-1.5 font-semibold">約 45–55 分鐘</td>
+                                            <td class="p-1.5 font-semibold">約 55–65 分鐘（較慢、山路多）</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-1.5 font-semibold">服務時間<br><span class="text-[10px] text-gray-400">（中環開出）</span></td>
+                                            <td class="p-1.5">平日 07:15–21:15<br>週六 07:12–21:00<br>假日 08:10–21:00</td>
+                                            <td class="p-1.5">平日 07:50–19:45<br>假日 07:00–19:30</td>
+                                            <td class="p-1.5"><span class="font-semibold">每日 06:00–01:00</span>（最長）</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-1.5 font-semibold">班次</td>
+                                            <td class="p-1.5">約 15–30 分鐘</td>
+                                            <td class="p-1.5">約 10–35 分鐘</td>
+                                            <td class="p-1.5">約 8–30 分鐘</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-1.5 font-semibold">全程車費</td>
+                                            <td class="p-1.5">HK$15.1</td>
+                                            <td class="p-1.5">HK$11.7</td>
+                                            <td class="p-1.5">HK$11.4</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                        <canvas id="scratch-1" class="scratch-canvas absolute inset-0 cursor-pointer"></canvas>
+                        <canvas id="scratch-1" class="scratch-canvas inset-0"></canvas>
                     </div>
                 </div>
 
-                <!-- Stop 2 -->
-                <div class="bg-white/95 rounded-2xl p-4 shadow-sm border border-gray-100 transition-all">
+                <!-- Stop 2: 聖誕市集/其他地方～ -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg">Stop 2 · 2:00-5:00 PM</span>
-                        <button onclick="openBox(2)" id="btn-box-2" class="text-xs bg-amber-500 text-white font-medium px-3 py-1.5 rounded-xl shadow hover:bg-amber-600 transition-all">
-                            🎁 扭開盲盒
+                        <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">Stop 2 · 聖誕市集/其他地方～</span>
+                        <button type="button" onclick="openBox(2)" id="btn-box-2" class="text-xs bg-rose-500 text-white font-medium px-3 py-1.5 rounded-xl shadow hover:bg-rose-600 transition-all cursor-pointer">
+                            🎁 扭開
                         </button>
                     </div>
-                    <div id="content-box-2" class="hidden relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200">
+                    <div id="content-box-2" class="hidden relative rounded-2xl overflow-hidden bg-pink-50/40 border border-pink-200">
                         <div id="scratch-container-2" class="relative p-4 bg-white">
-                            <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">【森野主题·猫咖·狗咖·小浣熊】 🐾</h3>
-                            <p class="text-gray-600 text-xs mb-3">超治愈萌寵天堂！呢度有齊 <strong>臭小貓貓、臭小狗狗</strong> 同埋相信你無見過無玩過嘅 <strong>臭小浣熊</strong></p>
-                            <a href="https://m.dianping.com/shopshare/G568QEhpbEnZYZSK?msource=Appshare2021&utm_source=shop_share&shoptype=95&shopcategoryid=25147&isoversea=0&shareid=BCrD7MCpIB_1793454689" target="_blank"
-                                class="block text-center w-full py-2.5 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-semibold rounded-xl shadow hover:opacity-95 transition-all">
-                                🔗 查看大眾點評詳情
-                            </a>
+                            <ul class="text-gray-700 text-xs space-y-2.5 leading-relaxed list-disc pl-4">
+                                <li><strong>聖誕市集主場地（赤柱廣場天幕廣場、公共空間、美利樓）</strong>：行過百個手作精品、聖誕飾物、美酒美食攤檔，仲有現場音樂表演同寵物互動區。</li>
+                                <li><strong>古蹟與海濱打卡位（美利樓、赤柱卜公碼頭、赤柱海濱長廊、赤柱正灘）</strong>：吹海風散步、影維多利亞式建築、碼頭海景同黃昏日落。</li>
+                                <li><strong>特色市集與小店（赤柱市集 Stanley Market）</strong>：橫街窄巷入面有好多紀念品店、油畫畫廊、特色服飾同精品小店可以慢慢尋寶。</li>
+                            </ul>
                         </div>
-                        <canvas id="scratch-2" class="scratch-canvas absolute inset-0 cursor-pointer"></canvas>
+                        <canvas id="scratch-2" class="scratch-canvas inset-0"></canvas>
                     </div>
                 </div>
 
-                <!-- Stop 3 -->
-                <div class="bg-white/95 rounded-2xl p-4 shadow-sm border border-gray-100 transition-all">
+                <!-- Stop 3: 餐廳二選一 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold text-indigo-500 bg-indigo-50 px-2.5 py-1 rounded-lg">Stop 3 · 3 hours</span>
-                        <button onclick="openBox(3)" id="btn-box-3" class="text-xs bg-indigo-500 text-white font-medium px-3 py-1.5 rounded-xl shadow hover:bg-indigo-600 transition-all">
-                            🎁 扭開盲盒
+                        <span class="text-xs font-bold text-pink-700 bg-pink-50 px-2.5 py-1 rounded-lg">Stop 3 · 餐廳二選一</span>
+                        <button type="button" onclick="openBox(3)" id="btn-box-3" class="text-xs bg-pink-500 text-white font-medium px-3 py-1.5 rounded-xl shadow hover:bg-pink-600 transition-all cursor-pointer">
+                            🎁 扭開
                         </button>
                     </div>
-                    <div id="content-box-3" class="hidden relative rounded-2xl overflow-hidden bg-gray-100 border border-gray-200">
-                        <div id="scratch-container-3" class="relative p-4 bg-white">
-                            <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">【奥若KTV (国贸店)】 🎤</h3>
-                            <p class="text-gray-600 text-xs mb-3">唱K收尾。叫外賣食夜晚～</p>
-                            <a href="https://m.dianping.com/shopshare/H8zAESpzlrBgBTs9?msource=Appshare2021&utm_source=shop_share&shoptype=15&shopcategoryid=2890&isoversea=0&shareid=tWQCVlPaHY_1793456129" target="_blank"
-                                class="block text-center w-full py-2.5 bg-gradient-to-r from-indigo-400 to-purple-500 text-white text-xs font-semibold rounded-xl shadow hover:opacity-95 transition-all">
-                                🔗 查看大眾點評詳情
+                    <div id="content-box-3" class="hidden relative rounded-2xl overflow-hidden bg-pink-50/40 border border-pink-200">
+                        <div id="scratch-container-3" class="relative p-4 bg-white space-y-2.5">
+                            <h3 class="font-bold text-gray-800 text-sm">晚餐二選一 🍽️</h3>
+                            <a href="https://www.openrice.com/zh/hongkong/r-bistrocana-%E8%B5%A4%E6%9F%B1-%E5%A4%9A%E5%9C%8B%E8%8F%9C-%E9%85%92-r679461" target="_blank" rel="noopener noreferrer"
+                                class="relative z-10 block text-center w-full py-2.5 bg-gradient-to-r from-pink-400 to-rose-500 text-white text-xs font-semibold rounded-xl shadow hover:opacity-95 transition">
+                                🍷 BistroCana（OpenRice 詳情）
+                            </a>
+                            <a href="https://www.openrice.com/zh/hongkong/r-surf-turf-grill-and-bar-%E8%B5%A4%E6%9F%B1-%E5%A4%9A%E5%9C%8B%E8%8F%9C-%E9%85%92-r823575" target="_blank" rel="noopener noreferrer"
+                                class="relative z-10 block text-center w-full py-2.5 bg-gradient-to-r from-rose-400 to-pink-600 text-white text-xs font-semibold rounded-xl shadow hover:opacity-95 transition">
+                                🥩 Surf &amp; Turf Grill and Bar（OpenRice 詳情）
                             </a>
                         </div>
-                        <canvas id="scratch-3" class="scratch-canvas absolute inset-0 cursor-pointer"></canvas>
+                        <canvas id="scratch-3" class="scratch-canvas inset-0"></canvas>
                     </div>
                 </div>
 
             </div>
 
             <div class="mt-6 text-center">
-                <p class="text-xs text-gray-400">希望妳鍾意啦💕</p>
+                <p class="text-xs text-pink-400">🎀 希望聽日你會好開心hahaha 🎀</p>
             </div>
         </div>
 
@@ -219,46 +259,38 @@
     <script>
         let loginAttempts = 0;
 
-        // URLs for the 3 stops
-        const itineraryUrls = {
-            1: "https://m.dianping.com/shopshare/G2luFjJqyJuwWpub?msource=Appshare2021&utm_source=shop_share&shoptype=20&shopcategoryid=119&isoversea=0&shareid=YZei2oWFYK_1793455619",
-            2: "https://m.dianping.com/shopshare/G568QEhpbEnZYZSK?msource=Appshare2021&utm_source=shop_share&shoptype=95&shopcategoryid=25147&isoversea=0&shareid=BCrD7MCpIB_1793454689",
-            3: "https://m.dianping.com/shopshare/H8zAESpzlrBgBTs9?msource=Appshare2021&utm_source=shop_share&shoptype=15&shopcategoryid=2890&isoversea=0&shareid=tWQCVlPaHY_1793456129"
-        };
+        function fireConfetti(opts) {
+            try {
+                if (typeof confetti === 'function') {
+                    confetti(opts);
+                }
+            } catch (e) {}
+        }
 
-        // 1. Login Logic
         function handleLogin() {
-            const input = document.getElementById('login-input').value.trim();
+            const inputEl = document.getElementById('login-input');
             const errorDiv = document.getElementById('login-error');
             const loginCard = document.getElementById('page-login');
+            const successPage = document.getElementById('page-success');
+            if (!inputEl || !errorDiv || !loginCard || !successPage) return;
 
-            if (input === '吉娃娃') {
+            const input = inputEl.value.replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+
+            if (input === '傻妹') {
                 errorDiv.textContent = '';
-                loginCard.classList.add('pop-in');
-                
-                confetti({
-                    particleCount: 120,
-                    spread: 80,
-                    origin: { y: 0.6 }
-                });
-
+                fireConfetti({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
                 setTimeout(() => {
                     loginCard.classList.add('hidden');
-                    document.getElementById('page-success').classList.remove('hidden');
-                }, 400);
-
+                    successPage.classList.remove('hidden');
+                }, 350);
             } else {
                 loginAttempts++;
+                loginCard.classList.remove('shake');
+                void loginCard.offsetWidth;
                 loginCard.classList.add('shake');
-                setTimeout(() => loginCard.classList.remove('shake'), 400);
-
-                if (loginAttempts === 1) {
-                    errorDiv.className = 'mt-4 text-rose-500 text-sm font-medium min-h-[32px] transition-all flex items-center justify-center';
-                    errorDiv.textContent = '你ig叫咩名啊 🤔';
-                } else {
-                    errorDiv.className = 'mt-4 text-xl sm:text-2xl font-black text-rose-600 animate-bounce bg-rose-100/95 px-4 py-2.5 rounded-2xl border-2 border-rose-300 shadow-md transition-all flex items-center justify-center';
-                    errorDiv.textContent = 'chatroom個個名啊 🤭';
-                }
+                errorDiv.textContent = loginAttempts === 1
+                    ? '唔係呢個名，再估下？ 🤔'
+                    : '提示：兩個中文字 🤭我呢兩日有叫過的';
             }
         }
 
@@ -267,18 +299,22 @@
             document.getElementById('page-choice').classList.remove('hidden');
         }
 
-        document.getElementById('login-input').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                handleLogin();
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginInput = document.getElementById('login-input');
+            if (loginInput) {
+                loginInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' && !e.isComposing) {
+                        e.preventDefault();
+                        handleLogin();
+                    }
+                });
             }
         });
 
-        // 2. No Button Fleeing & Dialogue Logic (Strictly inside buttons-area box)
         const dialogues = [
-            "pls say yessssss",
-            "why NO!!!!!",
-            "Come on.....",
-            "鬥氣？？？ 😤"
+            "唔好撳 No 啦～",
+            "再撳扁嘴",
+            "傻妹鬥氣so bad"
         ];
         let lastDialogueIndex = -1;
 
@@ -287,20 +323,16 @@
             const btnYes = document.getElementById('btn-yes');
             const card = document.getElementById('page-choice');
             const dialogueBox = document.getElementById('dialogue-box');
-            
-            // Pick random dialogue ensuring no consecutive repeats
+
             let randomIndex;
             do {
                 randomIndex = Math.floor(Math.random() * dialogues.length);
             } while (randomIndex === lastDialogueIndex);
-            
             lastDialogueIndex = randomIndex;
-            dialogueBox.textContent = dialogues[randomIndex];
 
-            // Show dialogue box permanently (holding state)
+            dialogueBox.textContent = dialogues[randomIndex];
             dialogueBox.style.opacity = '1';
 
-            // Transition from flex container to absolute positioning relative to white card
             if (btnNo.style.position !== 'absolute') {
                 card.appendChild(btnNo);
                 btnNo.style.position = 'absolute';
@@ -308,7 +340,6 @@
 
             const cardRect = card.getBoundingClientRect();
             const yesRect = btnYes.getBoundingClientRect();
-            
             const cardWidth = card.clientWidth;
             const cardHeight = card.clientHeight;
             const btnWidth = btnNo.offsetWidth || 110;
@@ -319,15 +350,12 @@
             const yesWidth = yesRect.width;
             const yesHeight = yesRect.height;
 
-            let randomX, randomY;
-            let attempts = 0;
+            let randomX, randomY, attempts = 0;
             const margin = 20;
 
-            // Generate random positions ensuring it stays inside the white card and never blocks the Yes button
             do {
-                randomX = Math.floor(Math.random() * (cardWidth - btnWidth - 2 * margin)) + margin;
-                randomY = Math.floor(Math.random() * (cardHeight - btnHeight - 210)) + 190;
-                
+                randomX = Math.floor(Math.random() * Math.max(1, cardWidth - btnWidth - 2 * margin)) + margin;
+                randomY = Math.floor(Math.random() * Math.max(1, cardHeight - btnHeight - 210)) + 190;
                 attempts++;
                 const overlapsYes = (
                     randomX < yesRelX + yesWidth + 30 &&
@@ -335,10 +363,7 @@
                     randomY < yesRelY + yesHeight + 30 &&
                     randomY + btnHeight > yesRelY - 30
                 );
-
-                if (!overlapsYes || attempts > 50) {
-                    break;
-                }
+                if (!overlapsYes || attempts > 50) break;
             } while (attempts < 50);
 
             btnNo.style.left = randomX + 'px';
@@ -346,130 +371,89 @@
         }
 
         function handleYes() {
-            confetti({
-                particleCount: 150,
-                spread: 90,
-                origin: { y: 0.5 }
-            });
-
+            fireConfetti({ particleCount: 140, spread: 85, origin: { y: 0.5 } });
             document.getElementById('page-choice').classList.add('hidden');
             document.getElementById('page-itinerary').classList.remove('hidden');
         }
 
-        // 3. Blind Box & Scratch Card Logic
-        const scratchedStatus = { 1: false, 2: false, 3: false };
-
         function openBox(id) {
             const btn = document.getElementById(`btn-box-${id}`);
             const content = document.getElementById(`content-box-${id}`);
-            
             btn.textContent = '🎁 已扭開！';
-            btn.classList.remove('bg-rose-500', 'bg-amber-500', 'bg-indigo-500', 'hover:bg-rose-600', 'hover:bg-amber-600', 'hover:bg-indigo-600');
-            btn.classList.add('bg-gray-400', 'cursor-default');
+            btn.className = 'text-xs bg-pink-200 text-pink-700 font-medium px-3 py-1.5 rounded-xl cursor-default';
             btn.setAttribute('disabled', 'true');
-
             content.classList.remove('hidden');
             content.classList.add('pop-in');
-
             initScratchCanvas(id);
         }
 
         function initScratchCanvas(id) {
             const container = document.getElementById(`scratch-container-${id}`);
             const canvas = document.getElementById(`scratch-${id}`);
+            if (!container || !canvas) return;
             const ctx = canvas.getContext('2d');
 
-            // Match canvas resolution to the container size
             canvas.width = container.offsetWidth;
             canvas.height = container.offsetHeight;
+            canvas.style.width = `${container.offsetWidth}px`;
+            canvas.style.height = `${container.offsetHeight}px`;
 
-            ctx.fillStyle = '#cbd5e1';
+            ctx.fillStyle = '#fbcfe8';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            ctx.fillStyle = '#475569';
+            ctx.fillStyle = '#9d174d';
             ctx.font = 'bold 13px Inter, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('✨ 擦開卡片解鎖詳情與連結 ✨', canvas.width / 2, canvas.height / 2);
+            ctx.fillText('🎀 刮開卡片解鎖詳情 🎀', canvas.width / 2, canvas.height / 2);
 
             ctx.globalCompositeOperation = 'destination-out';
 
             let isDrawing = false;
-            let touchStartX = 0, touchStartY = 0;
+
+            function unlockIfScratched() {
+                try {
+                    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                    let clear = 0;
+                    const step = 16;
+                    for (let i = 3; i < pixels.length; i += step) {
+                        if (pixels[i] < 128) clear++;
+                    }
+                    const ratio = clear / (pixels.length / step);
+                    if (ratio >= 0.35) {
+                        canvas.style.transition = 'opacity 0.25s ease';
+                        canvas.style.opacity = '0';
+                        canvas.style.pointerEvents = 'none';
+                        setTimeout(() => canvas.remove(), 260);
+                    }
+                } catch (e) {}
+            }
 
             function scratch(e) {
                 if (!isDrawing) return;
                 const rect = canvas.getBoundingClientRect();
-                
-                let clientX, clientY;
-                if (e.touches && e.touches[0]) {
-                    clientX = e.touches[0].clientX;
-                    clientY = e.touches[0].clientY;
-                } else {
-                    clientX = e.clientX;
-                    clientY = e.clientY;
-                }
-                
-                const x = clientX - rect.left;
-                const y = clientY - rect.top;
-
+                const point = e.touches ? e.touches[0] : e;
+                const x = point.clientX - rect.left;
+                const y = point.clientY - rect.top;
                 ctx.beginPath();
                 ctx.arc(x, y, 28, 0, Math.PI * 2, false);
                 ctx.fill();
             }
 
-            canvas.addEventListener('mousedown', (e) => { 
-                isDrawing = true; 
-                touchStartX = e.clientX;
-                touchStartY = e.clientY;
-                scratch(e); 
-            });
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
             canvas.addEventListener('mousemove', scratch);
-            window.addEventListener('mouseup', (e) => { 
+            window.addEventListener('mouseup', () => {
                 if (!isDrawing) return;
                 isDrawing = false;
-                const distX = Math.abs(e.clientX - touchStartX);
-                const distY = Math.abs(e.clientY - touchStartY);
-                if (distX < 8 && distY < 8) {
-                    const rect = canvas.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const pixel = ctx.getImageData(x, y, 1, 1).data;
-                    if (pixel[3] < 128 || y > canvas.height - 70) {
-                        window.open(itineraryUrls[id], '_blank');
-                    }
-                }
+                unlockIfScratched();
             });
 
-            canvas.addEventListener('touchstart', (e) => { 
-                isDrawing = true; 
-                if (e.touches[0]) {
-                    touchStartX = e.touches[0].clientX;
-                    touchStartY = e.touches[0].clientY;
-                }
-                scratch(e); 
-            }, { passive: false });
-
-            canvas.addEventListener('touchmove', (e) => { 
-                scratch(e); 
-                if(e.cancelable) e.preventDefault(); 
-            }, { passive: false });
-
-            canvas.addEventListener('touchend', (e) => {
+            canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+            canvas.addEventListener('touchmove', (e) => { scratch(e); if (e.cancelable) e.preventDefault(); }, { passive: false });
+            canvas.addEventListener('touchend', () => {
+                if (!isDrawing) return;
                 isDrawing = false;
-                if (e.changedTouches[0]) {
-                    const distX = Math.abs(e.changedTouches[0].clientX - touchStartX);
-                    const distY = Math.abs(e.changedTouches[0].clientY - touchStartY);
-                    if (distX < 12 && distY < 12) {
-                        const rect = canvas.getBoundingClientRect();
-                        const x = e.changedTouches[0].clientX - rect.left;
-                        const y = e.changedTouches[0].clientY - rect.top;
-                        const pixel = ctx.getImageData(x, y, 1, 1).data;
-                        if (pixel[3] < 128 || y > canvas.height - 70) {
-                            window.open(itineraryUrls[id], '_blank');
-                        }
-                    }
-                }
+                unlockIfScratched();
             });
         }
     </script>
